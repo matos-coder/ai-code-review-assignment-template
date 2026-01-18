@@ -1,14 +1,19 @@
-# Notes (Optional)
+For the primary solution in `correct_task2.py`, I implemented a comprehensive Regular Expression. 
+- **Consideration:** While Regex is excellent for basic pattern matching, it cannot validate if a domain actually exists or if the email is deliverable according to all RFC standards.
+- **Production Recommendation:** If this were a live production environment, I would advocate for the `email_validator` library.
 
-This file is optional.
+**Example of an industry-standard implementation:**
+```
+from email_validator import validate_email, EmailNotValidError
 
-Use it only if you want to provide **additional context** for the reviewer that does not fit cleanly in `submission_template.md`.
-
-Examples of appropriate use:
-- Assumptions you made
-- Known limitations of your solution
-- Alternative approaches you considered but did not implement
-
-Do not repeat information already included in `submission_template.md`.
-
-Remove the contents of this file and write your notes.
+def count_valid_emails_professional(emails):
+    count = 0
+    for email in emails:
+        try:
+            validate_email(email, check_deliverability=False)
+            count += 1
+        except (EmailNotValidError, TypeError):
+            continue
+    return count
+     
+```
